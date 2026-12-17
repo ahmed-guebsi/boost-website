@@ -1,0 +1,76 @@
+<%- include('partials/head') %>
+<main class="container narrow">
+  <h1>Place an order</h1>
+  <p class="muted">Nothing is charged here. You pay on our Discord server after submitting.</p>
+
+  <% if (errors.length) { %>
+    <div class="alert" role="alert"><% errors.forEach((e) => { %><p><%= e %></p><% }) %></div>
+  <% } %>
+
+  <form id="order-form" method="post" action="/order"
+        data-config="<%= JSON.stringify({ games, modes, extras, values, currency }) %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <div class="hp" aria-hidden="true">
+      <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <label>Game
+      <select name="game" required>
+        <% Object.entries(games).forEach(([key, g]) => { %>
+          <option value="<%= key %>" <%= values.game === key ? 'selected' : '' %>><%= g.name %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label>Region <select name="region" required></select></label>
+
+    <div class="row">
+      <label>Current rank <select name="currentRank" required></select></label>
+      <label>Current points (RR / LP)
+        <input type="number" name="currentPoints" min="0" max="100" value="<%= values.currentPoints || 0 %>">
+      </label>
+    </div>
+
+    <label>Desired rank <select name="desiredRank" required></select></label>
+
+    <label>Mode
+      <select name="mode" required>
+        <% Object.entries(modes).forEach(([key, m]) => { %>
+          <option value="<%= key %>" <%= values.mode === key ? 'selected' : '' %>><%= m.label %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <fieldset>
+      <legend>Extras</legend>
+      <% Object.entries(extras).forEach(([key, x]) => { %>
+        <label class="check">
+          <input type="checkbox" name="options" value="<%= key %>" <%= values.options.includes(key) ? 'checked' : '' %>>
+          <%= x.label %> (+<%= Math.round(x.mult * 100) %>%)
+        </label>
+      <% }) %>
+    </fieldset>
+
+    <label>Your Discord username
+      <input name="discord" required maxlength="40" autocomplete="off" placeholder="e.g. johndoe" value="<%= values.discord %>">
+    </label>
+
+    <label>Notes (optional)
+      <textarea name="notes" maxlength="500" rows="3" placeholder="Preferred roles or agents, availability, etc. Do NOT put passwords here."><%= values.notes %></textarea>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="terms" required>
+      I agree to the&nbsp;<a href="/terms" target="_blank" rel="noopener">Terms of service</a>
+    </label>
+
+    <div class="cf-turnstile" data-sitekey="<%= turnstileSiteKey %>"></div>
+
+    <p class="estimate">Estimated total: <strong id="estimate">—</strong></p>
+    <button type="submit">Submit order</button>
+  </form>
+</main>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/js/order.js" defer></script>
+<%- include('partials/footer') %>

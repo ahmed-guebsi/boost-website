@@ -1,0 +1,20 @@
+<%- include('partials/head') %>
+<main class="container narrow">
+  <h1>Order received ✅</h1>
+  <p>Your order ID:</p>
+  <p class="order-id"><%= orderId %></p>
+  <% if (total) { %><p>Quoted total: <strong><%= total %></strong></p><% } %>
+
+  <ol>
+    <li><a href="<%= site.discordInvite %>" target="_blank" rel="noopener noreferrer">Join our Discord server</a>.</li>
+    <li>Open a ticket and send your order ID.</li>
+    <li>Staff confirm the final price and take payment inside the ticket.</li>
+    <li>A booster is assigned and you get updates in your ticket.</li>
+  </ol>
+
+  <p class="notice">
+    Staff only contact you from inside your ticket. Never share account details in public channels
+    or with anyone who messages you first.
+  </p>
+</main>
+<%- include('partials/footer') %>

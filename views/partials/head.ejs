@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · <%= site.name %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/"><%= site.name %></a>
+  <nav>
+    <a href="/" <% if (path === '/') { %>aria-current="page"<% } %>>Home</a>
+    <a href="/order" <% if (path === '/order') { %>aria-current="page"<% } %>>Order</a>
+    <a href="/faq" <% if (path === '/faq') { %>aria-current="page"<% } %>>FAQ</a>
+    <a href="/terms" <% if (path === '/terms') { %>aria-current="page"<% } %>>Terms</a>
+    <a href="<%= site.discordInvite %>" rel="noopener noreferrer" target="_blank">Discord</a>
+  </nav>
+</header>

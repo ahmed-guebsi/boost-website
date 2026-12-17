@@ -1,0 +1,33 @@
+:root{--bg:#0d0f14;--panel:#161a22;--line:#262c38;--text:#e8ebf1;--muted:#9aa3b2;--accent:#f5b700;--danger:#ff5d5d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.container{max-width:960px;margin:0 auto;padding:2rem 1rem}
+.narrow{max-width:620px}
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--text)}
+.site-header nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+.site-header nav a{color:var(--muted);text-decoration:none}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--accent)}
+.hero{text-align:center;padding:4rem 0 2rem}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);margin:0 0 .5rem}
+.btn,button{display:inline-block;background:var(--accent);color:#111;border:0;border-radius:8px;padding:.75rem 1.5rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.25rem;text-decoration:none;color:var(--text)}
+a.card:hover{border-color:var(--accent)}
+.muted{color:var(--muted)}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-weight:600}
+input,select,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+fieldset{border:1px solid var(--line);border-radius:8px}
+.check{display:flex;align-items:center;gap:.5rem;font-weight:400}
+.check input{width:auto}
+.row{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.alert{background:#2a1517;border:1px solid var(--danger);border-radius:8px;padding:.5rem 1rem}
+.estimate{font-size:1.2rem;margin:0}
+.order-id{font:700 2rem/1 ui-monospace,monospace;color:var(--accent);letter-spacing:.05em}
+.notice{background:var(--panel);border-left:4px solid var(--accent);padding:.75rem 1rem;border-radius:4px}
+.site-footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:1.5rem 1rem;margin-top:3rem}
+@media(max-width:520px){.row{grid-template-columns:1fr}}

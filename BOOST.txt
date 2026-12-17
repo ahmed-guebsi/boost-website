@@ -1,0 +1,42 @@
+Popular World of Warcraft boosting services and communities include:
+• Overgear: Offers manual carry services across Retail and Classic for raids, Mythic+, PvP, leveling, Delves, and coaching, with self-play, piloted, and remote control options.
+• Kingboost: Provides leveling, raids, dungeons, PvP boosts, and coaching across WoW and other games, featuring private streams, VPN options, and a 4.8 rating on Trustpilot.
+• BlazingBoost: Long-running service offering raid runs, Mythic+, leveling, PvP, Delves, and collectibles with both self-play and piloted options.
+• Epiccarry: Covers raids, Mythic+, PvP, leveling, and collectibles with self-play and piloted modes, country-matching VPNs, and optional live streams.
+• LepreStore: Operates across US and EU regions for Retail WoW with raids, Mythic+, PvP, Delves, leveling, and achievements in self-play, piloted, or remote self-play modes.
+• Sylvanas & OBC: Gold-based boosting communities that coordinate raid, Mythic+, Delves, and PvP carries through verified players, guilds, and Discord.
+(Note: Third-party account sharing or real-money boosting can violate Blizzard's Terms of Service; self-play or official character boosts carry lower account risk.)
+skycoach
+https://skycoach.gg/wow-forever-boost?utm_source=google&utm_medium=cpc&utm_campaign=24420475824-WW_S_WoW_Multi_Forever_SU_Acc_FirstPurchase_tROAS&utm_content=204827833154&utm_term=world%20warcraft%20character%20boost&gad_source=1&gad_campaignid=24420475824&gbraid=0AAAAABRzIgi4uVwg3mEJEKrUyGuiVoDqA&gclid=EAIaIQobChMIoOC6oeLOmAMV2ZWDBx0zoQ82EAMYASAAEgJ90_D_BwE
+To narrow down the best fit, tell me:
+• Game version (Retail or Classic)
+• Service type (raids, Mythic+, PvP, leveling, or coaching)
+• Preferred mode (self-play vs. piloted) and region (EU or US)
+I can point you toward the options that match your setup and risk comfort.
+
+
+
+
+
+With a backend, you have two good setups. Either way, you keep the separate-pages structure you wanted.
+
+Recommended stack
+
+Node.js + Express + EJS templates: server-rendered pages with real routes (/, /services, /order), and EJS lets you write the nav and footer once as shared partials, which solves the copy-paste problem. If you prefer Python, Flask or Django do the same thing.
+A database: SQLite to start, or Postgres (which most hosts offer) once you grow. Store every order there so you have a record even if Discord messages get lost.
+Hosting: Render, Railway, or Fly.io are easy for this. A cheap VPS (Hetzner, DigitalOcean) is more work but gives you more control.
+
+Sending orders to Discord
+
+The simplest way is a Discord webhook. In your server, go to Channel Settings → Integrations → Webhooks, create one, and copy the URL. Your backend then posts each order to it:
+If you later want boosters to click a "Claim order" button in Discord, you'd upgrade from a webhook to a Discord bot (discord.js). Start with the webhook.
+
+Things to get right early
+
+Keep the webhook URL secret. It goes in an environment variable on the server, never in frontend code. Anyone with it can spam your channel.
+Send to Discord only after payment is confirmed. Use the payment provider's webhook callback rather than the "thank you" page, since users can skip or fake that redirect.
+Protect the form. Add rate limiting and a captcha (Cloudflare Turnstile is free), or your Discord channel will get flooded with junk orders.
+Handle game credentials carefully. If customers submit account logins, encrypt them at rest, keep them out of Discord messages, and delete them after the order. A leak there would hurt both you and your customers.
+Check your payment processor's rules. Stripe and PayPal often restrict or ban accounts selling game services, and freezing funds is common. Read their terms before building around one, and look at processors that accept this kind of business.
+
+I can write the full project skeleton next (folder structure, shared layout, order form, database setup), or go deeper on the payment flow. Which would you like first?
